@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
 [ext_resource type="Script" path="res://scripts/game.gd" id="2"]
@@ -7,10 +7,10 @@
 [ext_resource type="Script" path="res://scripts/door.gd" id="5"]
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(2400, 60)
+size = Vector2(3600, 60)
 
 [sub_resource type="RectangleShape2D" id="2"]
-size = Vector2(60, 1600)
+size = Vector2(60, 2400)
 
 [sub_resource type="RectangleShape2D" id="3"]
 size = Vector2(220, 120)
@@ -42,13 +42,55 @@ size = Vector2(260, 120)
 [sub_resource type="RectangleShape2D" id="12"]
 size = Vector2(24, 420)
 
+[sub_resource type="RectangleShape2D" id="13"]
+size = Vector2(24, 1070)
+
+[sub_resource type="RectangleShape2D" id="14"]
+size = Vector2(24, 260)
+
+[sub_resource type="RectangleShape2D" id="15"]
+size = Vector2(540, 24)
+
+[sub_resource type="RectangleShape2D" id="16"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="17"]
+size = Vector2(1100, 24)
+
+[sub_resource type="RectangleShape2D" id="18"]
+size = Vector2(260, 220)
+
+[sub_resource type="RectangleShape2D" id="19"]
+size = Vector2(320, 240)
+
+[sub_resource type="RectangleShape2D" id="20"]
+size = Vector2(24, 780)
+
+[sub_resource type="RectangleShape2D" id="21"]
+size = Vector2(760, 24)
+
+[sub_resource type="RectangleShape2D" id="22"]
+size = Vector2(220, 120)
+
+[sub_resource type="RectangleShape2D" id="23"]
+size = Vector2(140, 140)
+
+[sub_resource type="RectangleShape2D" id="24"]
+size = Vector2(24, 320)
+
+[sub_resource type="RectangleShape2D" id="25"]
+size = Vector2(480, 24)
+
 [node name="Main" type="Node2D" groups=["objective_manager"]]
 script = ExtResource("2")
 
 [node name="Map" type="Node2D" parent="."]
 
+[node name="GlobalMood" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.88, 0.92, 1)
+
 [node name="Floor" type="Polygon2D" parent="Map"]
-polygon = PackedVector2Array(-1200, -800, 1200, -800, 1200, 800, -1200, 800)
+polygon = PackedVector2Array(-1800, -1200, 1800, -1200, 1800, 1200, -1800, 1200)
 color = Color(0.16, 0.16, 0.17, 1)
 
 [node name="Path" type="Polygon2D" parent="Map"]
@@ -67,6 +109,18 @@ color = Color(0.4, 0.06, 0.06, 1)
 polygon = PackedVector2Array(400, -800, 1200, -800, 1200, -380, 400, -380)
 color = Color(0.18, 0.2, 0.22, 1)
 
+[node name="WestWingZone" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(-1800, -620, -1200, -620, -1200, 620, -1800, 620)
+color = Color(0.14, 0.16, 0.18, 1)
+
+[node name="EastAnnexZone" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(1200, -620, 1800, -620, 1800, 620, 1200, 620)
+color = Color(0.17, 0.18, 0.2, 1)
+
+[node name="BasementZone" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(-700, 820, 700, 820, 700, 1200, -700, 1200)
+color = Color(0.12, 0.13, 0.15, 1)
+
 [node name="RoofHall" type="Polygon2D" parent="Map"]
 polygon = PackedVector2Array(-260, -800, 260, -800, 260, -600, -260, -600)
 color = Color(0.2, 0.2, 0.22, 1)
@@ -80,7 +134,7 @@ polygon = PackedVector2Array(400, 200, 1200, 200, 1200, 800, 400, 800)
 color = Color(0.19, 0.19, 0.21, 1)
 
 [node name="RoomOutline" type="Line2D" parent="Map"]
-points = PackedVector2Array(-1200, -800, 1200, -800, 1200, 800, -1200, 800, -1200, -800)
+points = PackedVector2Array(-1800, -1200, 1800, -1200, 1800, 1200, -1800, 1200, -1800, -1200)
 width = 2.0
 default_color = Color(0.1, 0.1, 0.12, 1)
 
@@ -98,6 +152,11 @@ position = Vector2(820, -520)
 polygon = PackedVector2Array(-16, -10, 16, -10, 16, 10, -16, 10)
 color = Color(0.35, 0.38, 0.42, 1)
 position = Vector2(-920, 520)
+
+[node name="TapeTwoItem" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(-16, -10, 16, -10, 16, 10, -16, 10)
+color = Color(0.34, 0.34, 0.38, 1)
+position = Vector2(-940, -520)
 
 [node name="Key" type="Polygon2D" parent="Map"]
 polygon = PackedVector2Array(-10, -6, 10, -6, 10, 6, -10, 6)
@@ -243,7 +302,7 @@ theme_override_font_sizes/font_size = 18
 
 [node name="Note2" type="Label" parent="Map"]
 position = Vector2(420, 560)
-text = "Las huellas llevan al norte."
+text = "Las huellas llevan al norte. No abras el archivo sellado."
 modulate = Color(0.75, 0.75, 0.8, 1)
 theme_override_font_sizes/font_size = 18
 
@@ -255,7 +314,7 @@ theme_override_font_sizes/font_size = 18
 
 [node name="Note4" type="Label" parent="Map"]
 position = Vector2(640, -680)
-text = "Proyecto Leteo: acceso restringido"
+text = "Proyecto Leteo: voluntarios en cuarentena"
 modulate = Color(0.75, 0.75, 0.8, 1)
 theme_override_font_sizes/font_size = 18
 
@@ -292,6 +351,72 @@ theme_override_font_sizes/font_size = 16
 [node name="LabelAzotea" type="Label" parent="Map"]
 position = Vector2(-120, -780)
 text = "Salida a la azotea"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelArchivoSellado" type="Label" parent="Map"]
+position = Vector2(780, 620)
+text = "Archivo sellado"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelCarta" type="Label" parent="Map"]
+position = Vector2(-280, 280)
+text = "Carta rota"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelEstanteViejo" type="Label" parent="Map"]
+position = Vector2(-1080, -560)
+text = "Estante viejo"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelVentanal" type="Label" parent="Map"]
+position = Vector2(-120, -820)
+text = "Ventanal"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelSigma" type="Label" parent="Map"]
+position = Vector2(660, -640)
+text = "Terminal Sigma"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelArchivo17" type="Label" parent="Map"]
+position = Vector2(-660, -420)
+text = "Archivo 17"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelMentira" type="Label" parent="Map"]
+position = Vector2(60, -560)
+text = "Registro final"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelAlaOeste" type="Label" parent="Map"]
+position = Vector2(-1710, -120)
+text = "Ala oeste"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelAnexoEste" type="Label" parent="Map"]
+position = Vector2(1320, 40)
+text = "Anexo este"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelSotano" type="Label" parent="Map"]
+position = Vector2(-80, 1040)
+text = "Acceso al sotano"
+modulate = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LabelContencion" type="Label" parent="Map"]
+position = Vector2(1380, -520)
+text = "Sala de contencion"
 modulate = Color(0.8, 0.8, 0.85, 1)
 theme_override_font_sizes/font_size = 16
 
@@ -471,6 +596,319 @@ position = Vector2(400, -590)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/LabWallLeft"]
 shape = SubResource("12")
 
+[node name="WestGateWallTop" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1200, -665)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestGateWallTop"]
+shape = SubResource("13")
+
+[node name="WestGateWallBottom" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1200, 665)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestGateWallBottom"]
+shape = SubResource("13")
+
+[node name="EastGateWallTop" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1200, -665)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastGateWallTop"]
+shape = SubResource("13")
+
+[node name="EastGateWallBottom" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1200, 665)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastGateWallBottom"]
+shape = SubResource("13")
+
+[node name="WestGateDoor" type="StaticBody2D" parent="Obstacles" groups=["doors"]]
+script = ExtResource("5")
+door_id = "west_wing"
+locked = true
+position = Vector2(-1200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestGateDoor"]
+shape = SubResource("14")
+
+[node name="DoorVisual" type="Polygon2D" parent="Obstacles/WestGateDoor"]
+polygon = PackedVector2Array(-12, -130, 12, -130, 12, 130, -12, 130)
+color = Color(0.35, 0.12, 0.12, 1)
+
+[node name="EastGateDoor" type="StaticBody2D" parent="Obstacles" groups=["doors"]]
+script = ExtResource("5")
+door_id = "east_annex"
+locked = true
+position = Vector2(1200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastGateDoor"]
+shape = SubResource("14")
+
+[node name="DoorVisual" type="Polygon2D" parent="Obstacles/EastGateDoor"]
+polygon = PackedVector2Array(-12, -130, 12, -130, 12, 130, -12, 130)
+color = Color(0.35, 0.12, 0.12, 1)
+
+[node name="BasementGateLeft" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-430, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementGateLeft"]
+shape = SubResource("15")
+
+[node name="BasementGateRight" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(430, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementGateRight"]
+shape = SubResource("15")
+
+[node name="BasementSideLeft" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1250, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementSideLeft"]
+shape = SubResource("17")
+
+[node name="BasementSideRight" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1250, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementSideRight"]
+shape = SubResource("17")
+
+[node name="BasementDoor" type="StaticBody2D" parent="Obstacles" groups=["doors"]]
+script = ExtResource("5")
+door_id = "basement"
+locked = true
+position = Vector2(0, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementDoor"]
+shape = SubResource("16")
+
+[node name="DoorVisual" type="Polygon2D" parent="Obstacles/BasementDoor"]
+polygon = PackedVector2Array(-160, -12, 160, -12, 160, 12, -160, 12)
+color = Color(0.35, 0.12, 0.12, 1)
+
+[node name="WestPartitionTop" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1550, -410)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestPartitionTop"]
+shape = SubResource("20")
+
+[node name="WestPartitionVisual" type="Polygon2D" parent="Obstacles/WestPartitionTop"]
+polygon = PackedVector2Array(-12, -390, 12, -390, 12, 390, -12, 390)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="WestPartitionBottom" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1550, 410)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestPartitionBottom"]
+shape = SubResource("20")
+
+[node name="WestPartitionVisual" type="Polygon2D" parent="Obstacles/WestPartitionBottom"]
+polygon = PackedVector2Array(-12, -390, 12, -390, 12, 390, -12, 390)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="EastPartitionTop" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1550, -410)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastPartitionTop"]
+shape = SubResource("20")
+
+[node name="EastPartitionVisual" type="Polygon2D" parent="Obstacles/EastPartitionTop"]
+polygon = PackedVector2Array(-12, -390, 12, -390, 12, 390, -12, 390)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="EastPartitionBottom" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1550, 410)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastPartitionBottom"]
+shape = SubResource("20")
+
+[node name="EastPartitionVisual" type="Polygon2D" parent="Obstacles/EastPartitionBottom"]
+polygon = PackedVector2Array(-12, -390, 12, -390, 12, 390, -12, 390)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="WestArchiveDoor" type="StaticBody2D" parent="Obstacles" groups=["doors"]]
+script = ExtResource("5")
+door_id = "west_archive"
+locked = true
+position = Vector2(-1550, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestArchiveDoor"]
+shape = SubResource("24")
+
+[node name="DoorVisual" type="Polygon2D" parent="Obstacles/WestArchiveDoor"]
+polygon = PackedVector2Array(-12, -160, 12, -160, 12, 160, -12, 160)
+color = Color(0.35, 0.12, 0.12, 1)
+
+[node name="ContainmentInnerDoor" type="StaticBody2D" parent="Obstacles" groups=["doors"]]
+script = ExtResource("5")
+door_id = "containment_inner"
+locked = true
+position = Vector2(1450, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/ContainmentInnerDoor"]
+shape = SubResource("24")
+
+[node name="DoorVisual" type="Polygon2D" parent="Obstacles/ContainmentInnerDoor"]
+polygon = PackedVector2Array(-12, -160, 12, -160, 12, 160, -12, 160)
+color = Color(0.35, 0.12, 0.12, 1)
+
+[node name="BasementInnerTopWall" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(0, 980)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementInnerTopWall"]
+shape = SubResource("21")
+
+[node name="WallVisual" type="Polygon2D" parent="Obstacles/BasementInnerTopWall"]
+polygon = PackedVector2Array(-380, -12, 380, -12, 380, 12, -380, 12)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="BasementInnerBottomWall" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(160, 1100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementInnerBottomWall"]
+shape = SubResource("25")
+
+[node name="WallVisual" type="Polygon2D" parent="Obstacles/BasementInnerBottomWall"]
+polygon = PackedVector2Array(-240, -12, 240, -12, 240, 12, -240, 12)
+color = Color(0.17, 0.17, 0.19, 1)
+
+[node name="WestLockerA" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1700, -460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestLockerA"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/WestLockerA"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="WestLockerB" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1700, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestLockerB"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/WestLockerB"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="WestCrateStack" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-1380, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/WestCrateStack"]
+shape = SubResource("23")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/WestCrateStack"]
+polygon = PackedVector2Array(-70, -70, 70, -70, 70, 70, -70, 70)
+color = Color(0.3, 0.24, 0.18, 1)
+
+[node name="EastRackA" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1380, -420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastRackA"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/EastRackA"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="EastRackB" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1680, -120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastRackB"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/EastRackB"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="EastDesk" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(1510, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/EastDesk"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/EastDesk"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.3, 0.24, 0.2, 1)
+
+[node name="BasementGenerator" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-320, 1040)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementGenerator"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/BasementGenerator"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.22, 0.25, 0.27, 1)
+
+[node name="BasementBattery" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(420, 1040)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementBattery"]
+shape = SubResource("22")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/BasementBattery"]
+polygon = PackedVector2Array(-110, -60, 110, -60, 110, 60, -110, 60)
+color = Color(0.22, 0.25, 0.27, 1)
+
+[node name="BasementPipeStack" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(20, 1140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/BasementPipeStack"]
+shape = SubResource("23")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/BasementPipeStack"]
+polygon = PackedVector2Array(-70, -70, 70, -70, 70, 70, -70, 70)
+color = Color(0.26, 0.26, 0.28, 1)
+
+[node name="HallBenchWest" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-420, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/HallBenchWest"]
+shape = SubResource("4")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/HallBenchWest"]
+polygon = PackedVector2Array(-80, -40, 80, -40, 80, 40, -80, 40)
+color = Color(0.3, 0.24, 0.2, 1)
+
+[node name="HallBenchEast" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(420, -60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/HallBenchEast"]
+shape = SubResource("4")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/HallBenchEast"]
+polygon = PackedVector2Array(-80, -40, 80, -40, 80, 40, -80, 40)
+color = Color(0.3, 0.24, 0.2, 1)
+
+[node name="StorageCart" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(-760, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/StorageCart"]
+shape = SubResource("7")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/StorageCart"]
+polygon = PackedVector2Array(-70, -60, 70, -60, 70, 60, -70, 60)
+color = Color(0.23, 0.25, 0.27, 1)
+
+[node name="ArchiveCabinet" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(760, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/ArchiveCabinet"]
+shape = SubResource("7")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/ArchiveCabinet"]
+polygon = PackedVector2Array(-70, -60, 70, -60, 70, 60, -70, 60)
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="DebrisPile" type="StaticBody2D" parent="Obstacles"]
+position = Vector2(60, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacles/DebrisPile"]
+shape = SubResource("23")
+
+[node name="Visual" type="Polygon2D" parent="Obstacles/DebrisPile"]
+polygon = PackedVector2Array(-70, -70, 70, -70, 70, 70, -70, 70)
+color = Color(0.24, 0.24, 0.26, 1)
+
 [node name="Triggers" type="Node2D" parent="."]
 
 [node name="TriggerDespertar" type="Area2D" parent="Triggers"]
@@ -508,6 +946,10 @@ script = ExtResource("3")
 objective_index = 3
 hint_text = "Presiona E para reproducir la cinta"
 diary_text = "Es mi voz. Suena calmada, como si ya lo supiera."
+inventory_item_id = "cinta_1"
+inventory_item_name = "Cinta I"
+inventory_item_description = "Grabacion inicial de Adrian. Marca el inicio de la reconstruccion."
+hide_node_paths = Array[NodePath]([NodePath("../../Map/Recorder"), NodePath("../../Map/LabelGrabadora")])
 position = Vector2(-920, 520)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerCinta"]
@@ -520,6 +962,10 @@ advance_to = 4
 grants_key_id = "lab_key"
 hint_text = "Presiona E para tomar la llave"
 diary_text = "La llave esta caliente. Alguien estuvo aqui hace poco."
+inventory_item_id = "lab_key"
+inventory_item_name = "Llave oxidada"
+inventory_item_description = "Abre la puerta principal del laboratorio."
+hide_node_paths = Array[NodePath]([NodePath("../../Map/Key"), NodePath("../../Map/LabelLlave")])
 position = Vector2(940, -180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerLlave"]
@@ -549,11 +995,59 @@ position = Vector2(800, -580)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerLeteo"]
 shape = SubResource("8")
 
-[node name="TriggerRuptura" type="Area2D" parent="Triggers"]
+[node name="TriggerPacienteCero" type="Area2D" parent="Triggers"]
 script = ExtResource("3")
 objective_index = 6
+hint_text = "Presiona E para abrir el archivo sellado"
+diary_text = "El expediente sellado no estaba vacio. Elena M., mi hermana. Estado real: dano irreversible y soporte vital."
+position = Vector2(940, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerPacienteCero"]
+shape = SubResource("8")
+
+[node name="TriggerCartaRota" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 7
+hint_text = "Presiona E para recoger la carta rota"
+diary_text = "Carta sin enviar: \"Mama, si algo sale mal con Elena, no me perdones\". Nunca la mande."
+inventory_item_id = "carta_rota"
+inventory_item_name = "Carta rota"
+inventory_item_description = "Borrador sin enviar con la primera admision de culpa."
+hide_node_paths = Array[NodePath]([NodePath("../../Map/Props/TapeMark"), NodePath("../../Map/LabelCarta")])
+position = Vector2(-140, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerCartaRota"]
+shape = SubResource("7")
+
+[node name="TriggerCintaDos" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 8
+hint_text = "Presiona E para revisar el estante"
+diary_text = "Segunda cinta: \"No la perdiste esa noche. La entregaste meses antes, cuando aun confiabas en Valdes\"."
+inventory_item_id = "cinta_2"
+inventory_item_name = "Cinta II"
+inventory_item_description = "Grabacion de quiebre: confirma decisiones previas al incidente final."
+hide_node_paths = Array[NodePath]([NodePath("../../Map/TapeTwoItem"), NodePath("../../Map/LabelEstanteViejo")])
+position = Vector2(-940, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerCintaDos"]
+shape = SubResource("8")
+
+[node name="TriggerVentanal" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 9
+hint_text = "Presiona E para mirar el ventanal"
+diary_text = "En el reflejo me veo con la bata manchada. Recuerdo su voz: \"Adrian, no me borres\"."
+position = Vector2(0, -760)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerVentanal"]
+shape = SubResource("9")
+
+[node name="TriggerRuptura" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 10
 hint_text = "Presiona E para reconstruir la ruptura"
-diary_text = "Valdes no gritaba. Me pedia que me detuviera."
+diary_text = "Valdes queria cerrar el caso de Elena borrando todo. Yo lo detuve tarde."
 position = Vector2(-880, 120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerRuptura"]
@@ -561,19 +1055,190 @@ shape = SubResource("7")
 
 [node name="TriggerConfesion" type="Area2D" parent="Triggers"]
 script = ExtResource("3")
-objective_index = 7
+objective_index = 11
 hint_text = "Presiona E para activar la consola"
-diary_text = "La consola pide confirmacion. No hay vuelta atras."
+diary_text = "Enviar esto expone a Leteo y a mi familia. Aun asi confirmo."
 position = Vector2(900, 120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerConfesion"]
 shape = SubResource("7")
 
+[node name="TriggerSigma" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 12
+hint_text = "Presiona E para abrir el terminal Sigma"
+diary_text = "Sigma revela acceso oculto: \"No despertar a Adrian. Iniciar Perfil 17 con memoria de Elena y culpa sintetica\"."
+grants_key_id = "west_access"
+inventory_item_id = "credencial_sigma"
+inventory_item_name = "Credencial Sigma"
+inventory_item_description = "Token de autorizacion del laboratorio profundo. Permite abrir el ala oeste."
+position = Vector2(760, -620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerSigma"]
+shape = SubResource("8")
+
+[node name="TriggerArchivo17" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 13
+hint_text = "Presiona E para abrir el Archivo 17"
+diary_text = "Archivo 17: \"Sujeto estable. Cree ser Adrian. Base biologica: cuerpo de Adrian. Matriz de memoria: Elena + culpa de Adrian\"."
+inventory_item_id = "archivo_17"
+inventory_item_name = "Archivo 17"
+inventory_item_description = "Expediente cifrado que redefine la identidad del protagonista."
+position = Vector2(-560, -430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerArchivo17"]
+shape = SubResource("5")
+
+[node name="TriggerMentira" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 14
+hint_text = "Presiona E para leer el registro final"
+diary_text = "Registro final de Adrian: \"Valdes murio en el forcejeo. Yo lo empuje. Si lees esto, Elena, te dejo mi nombre para destruir Leteo\"."
+position = Vector2(0, -560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerMentira"]
+shape = SubResource("6")
+
+[node name="TriggerWestDoor" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 15
+advance_to = 15
+requires_key_id = "west_access"
+unlock_door_id = "west_wing"
+hint_text = "Presiona E para abrir la puerta del ala oeste"
+locked_diary_text = "El lector del ala oeste pide credencial Sigma. Sin ese token, la puerta no responde."
+diary_text = "Credencial validada. El ala oeste se desbloquea."
+position = Vector2(-1200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerWestDoor"]
+shape = SubResource("11")
+
+[node name="TriggerWestArchiveDoor" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 15
+advance_to = 15
+requires_key_id = "west_access"
+unlock_door_id = "west_archive"
+hint_text = "Presiona E para abrir la puerta auxiliar del ala oeste"
+locked_diary_text = "La puerta auxiliar sigue sellada. La credencial Sigma no esta activa."
+diary_text = "La puerta auxiliar del archivo oeste se libera con un clic seco."
+position = Vector2(-1550, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerWestArchiveDoor"]
+shape = SubResource("11")
+
+[node name="TriggerAlaOeste" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 15
+hint_text = "Presiona E para revisar el ala oeste"
+diary_text = "Historia clinica de Elena: los protocolos fueron alterados y firmados con mi usuario. Este ala solo se abre ahora."
+grants_key_id = "east_access"
+inventory_item_id = "autorizacion_este"
+inventory_item_name = "Autorizacion del anexo"
+inventory_item_description = "Orden validada recuperada en el ala oeste. Habilita el anexo este."
+position = Vector2(-1660, -180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerAlaOeste"]
+shape = SubResource("7")
+
+[node name="TriggerEastDoor" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 16
+advance_to = 16
+requires_key_id = "east_access"
+unlock_door_id = "east_annex"
+hint_text = "Presiona E para abrir la puerta del anexo este"
+locked_diary_text = "El anexo este exige autorizacion interna del ala oeste. Aun no la tengo."
+diary_text = "Autorizacion aceptada. El anexo este queda abierto."
+position = Vector2(1200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerEastDoor"]
+shape = SubResource("11")
+
+[node name="TriggerAnexoEste" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 16
+hint_text = "Presiona E para inspeccionar el anexo este"
+diary_text = "Orden interna recuperada: Valdes autorizo limpiar pacientes. Adrian falsifico una firma para ganar tiempo."
+grants_key_id = "basement_access"
+inventory_item_id = "llave_sotano"
+inventory_item_name = "Llave de mantenimiento"
+inventory_item_description = "Llave industrial que abre el acceso al sotano tecnico."
+position = Vector2(1600, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerAnexoEste"]
+shape = SubResource("19")
+
+[node name="TriggerBasementDoor" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 17
+advance_to = 17
+requires_key_id = "basement_access"
+unlock_door_id = "basement"
+hint_text = "Presiona E para abrir el acceso al sotano"
+locked_diary_text = "La compuerta del sotano necesita una llave de mantenimiento."
+diary_text = "Compuerta abierta. Ya puedo descender al sotano tecnico."
+position = Vector2(0, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerBasementDoor"]
+shape = SubResource("11")
+
+[node name="TriggerSotano" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 17
+hint_text = "Presiona E para activar el sotano"
+diary_text = "Los respaldos frios despiertan. Se abre la sala de contencion."
+grants_key_id = "containment_access"
+inventory_item_id = "pase_contencion"
+inventory_item_name = "Pase de contencion"
+inventory_item_description = "Credencial temporal emitida al reactivar los respaldos del sotano."
+position = Vector2(0, 1020)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerSotano"]
+shape = SubResource("19")
+
+[node name="TriggerContencion" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 18
+requires_key_id = "containment_access"
+hint_text = "Presiona E para entrar a contencion"
+locked_diary_text = "La puerta de contencion sigue en cuarentena. Necesito reactivar el sotano."
+diary_text = "Sala de contencion: Elena sigue en soporte vital. No hay milagro, solo verdad y duelo."
+position = Vector2(1660, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerContencion"]
+shape = SubResource("7")
+
+[node name="TriggerContainmentInnerDoor" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 18
+advance_to = 18
+requires_key_id = "containment_access"
+unlock_door_id = "containment_inner"
+hint_text = "Presiona E para abrir la puerta interna de contencion"
+locked_diary_text = "Sin el pase de contencion, la puerta interna no responde."
+diary_text = "El pase habilita la esclusa interna de contencion."
+position = Vector2(1450, -520)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerContainmentInnerDoor"]
+shape = SubResource("11")
+
+[node name="TriggerUltimaNota" type="Area2D" parent="Triggers"]
+script = ExtResource("3")
+objective_index = 19
+hint_text = "Presiona E para leer la ultima nota"
+diary_text = "Ultima nota: \"No subas como Adrian. Sube como Elena. El dolor sigue, pero ahora te pertenece\"."
+position = Vector2(180, -700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerUltimaNota"]
+shape = SubResource("7")
+
 [node name="TriggerSalida" type="Area2D" parent="Triggers"]
 script = ExtResource("3")
-objective_index = 8
+objective_index = 20
 hint_text = "Presiona E para salir a la azotea"
-diary_text = "Las sirenas ya se oyen. La verdad sale conmigo."
+diary_text = "Las sirenas suben por Adrian, ese nombre legal. Yo subo como Elena, sin volver a borrarme."
 position = Vector2(0, -740)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerSalida"]
@@ -583,16 +1248,16 @@ shape = SubResource("9")
 
 [node name="Top" type="CollisionShape2D" parent="Walls"]
 shape = SubResource("1")
-position = Vector2(0, -800)
+position = Vector2(0, -1200)
 
 [node name="Bottom" type="CollisionShape2D" parent="Walls"]
 shape = SubResource("1")
-position = Vector2(0, 800)
+position = Vector2(0, 1200)
 
 [node name="Left" type="CollisionShape2D" parent="Walls"]
 shape = SubResource("2")
-position = Vector2(-1200, 0)
+position = Vector2(-1800, 0)
 
 [node name="Right" type="CollisionShape2D" parent="Walls"]
 shape = SubResource("2")
-position = Vector2(1200, 0)
+position = Vector2(1800, 0)

@@ -9,6 +9,11 @@ const ACTION_RIGHT := "move_right"
 const ACTION_UP := "move_up"
 const ACTION_DOWN := "move_down"
 
+@onready var camera: Camera2D = $Camera2D
+
+var bob_phase := 0.0
+var idle_phase := 0.0
+
 func _ready() -> void:
 	# Ensure input actions exist even if the project Input Map is empty.
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -45,6 +50,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 
 	move_and_slide()
+	_update_camera_motion(delta, input_vector)
 
 func _get_action_vector() -> Vector2:
 	return Vector2(
@@ -72,3 +78,20 @@ func _merge_input_vectors(action_vector: Vector2, direct_vector: Vector2) -> Vec
 	if direct_vector != Vector2.ZERO:
 		return direct_vector.normalized()
 	return Vector2.ZERO
+
+func _update_camera_motion(delta: float, input_vector: Vector2) -> void:
+	if not camera:
+		return
+	idle_phase += delta
+	var movement_ratio := velocity.length() / maxf(1.0, speed)
+	var target_offset := Vector2.ZERO
+	if movement_ratio > 0.05:
+		bob_phase += delta * (6.0 + movement_ratio * 8.0)
+		target_offset.x = sin(bob_phase * 0.55) * 1.8
+		target_offset.y = absf(cos(bob_phase)) * 2.5
+	else:
+		target_offset.x = cos(idle_phase * 0.7) * 0.5
+		target_offset.y = sin(idle_phase * 1.2) * 0.7
+	if input_vector != Vector2.ZERO:
+		target_offset += input_vector * 7.5
+	camera.offset = camera.offset.lerp(target_offset, minf(1.0, delta * 6.5))
